@@ -1,0 +1,44 @@
+{% extends 'jobs/base.html' %}
+
+{% block content %}
+<div style="margin: 20px 0;">
+    <h1 style="margin-bottom: 20px;">Find Your Next Developer Job</h1>
+    
+    <form method="GET" style="display:flex; gap:10px; margin-bottom:20px;">
+        <input type="text" name="search" placeholder="Search jobs or companies..." 
+               value="{{ request.GET.search }}"
+               style="flex:1; padding:10px; border:1px solid #ddd; border-radius:5px; font-size:15px;">
+        <select name="job_type" style="padding:10px; border:1px solid #ddd; border-radius:5px; font-size:15px;">
+            <option value="">All Types</option>
+            <option value="full-time">Full Time</option>
+            <option value="part-time">Part Time</option>
+            <option value="contract">Contract</option>
+            <option value="internship">Internship</option>
+        </select>
+        <button type="submit" class="btn">Search</button>
+    </form>
+
+    {% for job in jobs %}
+    <div style="background:white; padding:20px; margin-bottom:15px; border-radius:8px; border-left:4px solid #2ea44f; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div>
+                <h2 style="font-size:18px; margin-bottom:5px;">
+                    <a href="/job/{{ job.pk }}/" style="color:#0366d6; text-decoration:none;">{{ job.title }}</a>
+                </h2>
+                <p style="color:#666; font-size:15px;">{{ job.company }} · {{ job.location }}</p>
+            </div>
+            <div style="text-align:right;">
+                <span style="background:#e6f4ea; color:#2ea44f; padding:4px 10px; border-radius:20px; font-size:13px;">{{ job.job_type }}</span>
+                {% if job.salary %}
+                <p style="color:#666; font-size:13px; margin-top:5px;">{{ job.salary }}</p>
+                {% endif %}
+            </div>
+        </div>
+        <p style="color:#444; margin-top:10px; font-size:14px;">{{ job.description|truncatewords:20 }}</p>
+        <p style="color:#999; font-size:12px; margin-top:10px;">Posted {{ job.posted_at|timesince }} ago</p>
+    </div>
+    {% empty %}
+    <p style="color:#666;">No jobs found. Try a different search!</p>
+    {% endfor %}
+</div>
+{% endblock %}
